@@ -18,7 +18,20 @@ SCENES: S1 street—MS 24mm handheld, Milo trots wet shopfronts→glow. S2 base�
 PIPE: Midjourney v7 --cref → Kling 1.6 i2v seed-lock 5s@24fps → Topaz VEAI 2× → DaVinci rain+hum bus, teal-amber LUT → 1080p CRF18. 3 takes/shot"""
 
 
+def check_gate(text: str) -> None:
+    """Refuse to write anything that would fail the published gate."""
+    if not isinstance(text, str):
+        raise TypeError("entry must be str")
+    if text.strip() == "":
+        raise ValueError("entry must not be only whitespace")
+    n = len(text)
+    if not 1 <= n <= 1000:
+        raise ValueError(f"entry must be 1..1000 characters, got {n}")
+    text.encode("utf-8")  # must be valid UTF-8
+
+
 def write_entry(out_path: Path) -> Path:
+    check_gate(FORMULA)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(FORMULA, encoding="utf-8")
     return out_path
